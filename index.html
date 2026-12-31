@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым годом · 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Marck Script, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Marck+Script&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-fallback: #121214;
+            --cream: #F4EFE6;
+            --muted: rgba(244, 239, 230, 0.65);
+            --accent: #C8A97E;
+            --hairline: rgba(244, 239, 230, 0.12);
+            --surface: rgba(255, 255, 255, 0.03);
+        }
+
+        html, body {
+            background-color: var(--bg-fallback);
+            color: var(--cream);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Фиксированный полноэкранный фон с фото ./bg.jpg и мягким затемняющим оверлеем */
+        .card-bg {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-fallback);
+            background-image:
+                linear-gradient(180deg, rgba(16, 16, 18, 0.72), rgba(16, 16, 18, 0.90)),
+                url("./bg.jpg");
+            background-size: cover;
+            background-position: center 20%;
+            background-repeat: no-repeat;
+            filter: grayscale(35%) contrast(1.05);
+            z-index: -2;
+        }
+
+        /* Едва заметная текстура зерна поверх фона */
+        .bg-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        .font-handwriting {
+            font-family: 'Marck Script', cursive;
+        }
+
+        .font-ui {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Плавное проявление текста */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            animation: fadeInUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.15s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.7s; }
+
+        /* Минималистичная кнопка */
+        .promise-btn {
+            border: 1px solid rgba(200, 169, 126, 0.45);
+            color: var(--cream);
+            background-color: transparent;
+            transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.25s ease;
+        }
+
+        .promise-btn:hover {
+            background-color: rgba(200, 169, 126, 0.14);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .promise-btn:active {
+            transform: scale(0.985);
+        }
+
+        /* Плавное раскрытие сертификата */
+        .promise-drawer {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+        }
+
+        .promise-drawer.is-open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+
+        .promise-inner {
+            overflow: hidden;
+        }
+
+        /* Анимация штампа цвета шампань */
+        @keyframes stampAppear {
+            0% {
+                opacity: 0;
+                transform: rotate(-12deg) scale(1.2);
+            }
+            100% {
+                opacity: 0.92;
+                transform: rotate(-6deg) scale(1);
+            }
+        }
+
+        .promise-drawer.is-open .champagne-stamp {
+            animation: stampAppear 0.7s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .champagne-stamp {
+            opacity: 0;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        ::selection {
+            background-color: rgba(200, 169, 126, 0.28);
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center px-4 py-12 sm:px-6 sm:py-20">
+
+    <!-- Фоновое изображение и текстура зерна -->
+    <div class="card-bg" aria-hidden="true"></div>
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <!-- Основной контейнер открытки -->
+    <main class="relative z-10 w-full max-w-[680px]">
+        <article class="w-full bg-[rgba(255,255,255,0.03)] border border-[rgba(244,239,230,0.12)] backdrop-blur-[2px] px-7 py-12 sm:px-14 sm:py-16 rounded-2xl">
+
+            <!-- Верхняя дата и заголовок -->
+            <header class="text-center pb-8 sm:pb-10 border-b border-[rgba(244,239,230,0.12)] reveal delay-1">
+                <p class="font-ui text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[rgba(244,239,230,0.65)]">
+                    31 ДЕКАБРЯ 2026 · 2027
+                </p>
+                <h1 class="font-editorial font-normal text-4xl sm:text-5xl tracking-[0.02em] text-[#F4EFE6] mt-4">
+                    С Новым годом
+                </h1>
+                <div class="w-10 h-[1px] bg-[#C8A97E] opacity-70 mx-auto mt-5"></div>
+            </header>
+
+            <!-- Основное рукописное письмо -->
+            <section class="py-10 sm:py-12 reveal delay-2">
+                <div class="font-handwriting text-[26px] sm:text-[31px] leading-[1.55] text-[#F4EFE6] space-y-6 tracking-[0.01em]">
+                    <p>
+                        Моя гордость! Моя радость! Моя любовь!
+                    </p>
+
+                    <p>
+                        Помню то как мы встретили 2026 год, и мы оба безработными вступили в Новый год! Как же это всё таки было смело.
+                    </p>
+
+                    <p>
+                        Давай держаться вместе в 2027 году друг за друга!
+                    </p>
+
+                    <p>
+                        В новом году хочу пожелать нам много совместных незабываемых дней и воспоминаний! Хочу встречать вместе рассветы и провожать закаты! И обязательно надо в другой стране куда надо лететь 5 и более часов!
+                    </p>
+
+                    <p class="pt-2 text-[#F4EFE6]">
+                        Люблю тебя и буду любить в 2027 году в 2027 раз больше!
+                    </p>
+                </div>
+            </section>
+
+            <!-- Нижняя часть с кнопкой и раскрывающимся сертификатом -->
+            <footer class="pt-8 border-t border-[rgba(244,239,230,0.12)] text-center reveal delay-3">
+                <button
+                    id="promise-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="promise-card"
+                    class="promise-btn font-ui text-[11px] sm:text-xs font-normal uppercase tracking-[0.2em] px-7 py-3.5 rounded-full cursor-pointer"
+                >
+                    Открыть маленькое обещание
+                </button>
+
+                <!-- Скрытая карточка-сертификат -->
+                <div id="promise-card" class="promise-drawer" aria-hidden="true">
+                    <div class="promise-inner">
+                        <div class="relative mt-9 pt-8 pb-7 px-6 sm:px-8 border border-[rgba(200,169,126,0.28)] bg-[rgba(18,18,20,0.55)] rounded-xl text-center">
+                            <p class="font-ui text-[10px] uppercase tracking-[0.26em] text-[rgba(244,239,230,0.65)] mb-3">
+                                СЕРТИФИКАТ НА ПУТЕШЕСТВИЕ
+                            </p>
+
+                            <p class="font-handwriting text-[25px] sm:text-[29px] leading-[1.42] text-[#F4EFE6]">
+                                Совместное путешествие в 2027 году —<br class="hidden sm:inline"> туда, куда лететь 5+ часов
+                            </p>
+
+                            <div class="mt-6 flex justify-center">
+                                <span class="champagne-stamp inline-block px-4 py-1.5 rounded-full font-ui text-[10px] sm:text-[11px] tracking-[0.22em] uppercase">
+                                    ПОДТВЕРЖДЕНО · 2027
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+        </article>
+    </main>
+
+    <script>
+        (function () {
+            const toggleBtn = document.getElementById('promise-toggle');
+            const promiseCard = document.getElementById('promise-card');
+
+            toggleBtn.addEventListener('click', function () {
+                const isOpen = promiseCard.classList.toggle('is-open');
+                toggleBtn.setAttribute('aria-expanded', String(isOpen));
+                promiseCard.setAttribute('aria-hidden', String(!isOpen));
+
+                toggleBtn.textContent = isOpen
+                    ? 'Скрыть обещание'
+                    : 'Открыть маленькое обещание';
+            });
+        })();
+    </script>
+</body>
+</html>
